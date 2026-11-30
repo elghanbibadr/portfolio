@@ -23,30 +23,39 @@ export function Projects({ range, exclude }: ProjectsProps) {
     ? sortedProjects.slice(range[0] - 1, range[1] ?? sortedProjects.length)
     : sortedProjects;
  const displayedProjects2 = [
-  {
-  slug: "CareerFinder",
+
+{
+  slug: "Askora",
   metadata: {
-    title: "CareerFinder",
-    summary: "CareerFinder helps job seekers automatically discover company careers pages, hiring platforms, open positions, and recruitment emails from up to 10 URLs. Built with Next.js, TypeScript, and Cheerio using web scraping, HTML parsing, and sitemap analysis.",
-    images: ["/images/projects/project-01/image.png"],
+    title: "Askora AI",
+    summary:
+      "Askora is an AI-powered document assistant that lets users upload PDF documents and ask questions about their content. Built with Next.js, TypeScript, Supabase, n8n, and Gemini, it uses Retrieval-Augmented Generation (RAG), vector embeddings, and semantic search to deliver context-aware answers.",
+        images: ['/images/projects/project-01/askora2.png'],
+
     team: [
       { avatar: "/images/avatars/badr.png" },
     ],
-    link: "https://carrerfinder.vercel.app/",
+    link: "https://atlas-ai-rho-one.vercel.app/",
     technologies: [
       "nextjs",
       "typescript",
+      "supabase",
+      "n8n",
+      "gemini",
       "ai",
-      "web-scraping",
+      "rag",
+      "vector-search",
       "tailwind",
-      "api-integration",
+      "aws"
     ],
   },
-  content: "I built CareerFinder to simplify the process of finding job opportunities through direct company applications. Users can submit multiple company websites, and the application automatically scans their homepages, navigation links, common URL patterns, and XML sitemaps to discover careers pages. It also detects external applicant tracking systems such as Greenhouse, Lever, Workable, Ashby, BambooHR, and Recruitee. The application analyzes careers page content to identify potential open positions, extracts publicly available recruitment contact emails, and returns structured results with discovery sources and verification statuses. I also implemented URL validation, request timeouts, and DNS-based private IP protection to improve scanning security."
+  content:
+    "I built Askora, an AI-powered knowledge assistant that transforms PDF documents into searchable knowledge bases. Users can upload documents and ask natural-language questions, receiving answers grounded in the uploaded content. I implemented a Retrieval-Augmented Generation (RAG) pipeline using n8n to orchestrate document processing, text extraction, chunking, Gemini embeddings, and storage in Supabase with vector search. The application retrieves relevant document chunks based on semantic similarity and uses them as context to generate answers. I also integrated the Next.js frontend with n8n webhooks and Supabase to handle document uploads, user sessions, and chat interactions. The backend is deployed on AWS EC2 using Docker, with Caddy providing HTTPS through a custom DuckDNS subdomain."
 },
 
+ 
     {
-  slug: "HireBoost",
+  slug: "HireBoost AI",
   metadata: {
     title: "HireBoost",
     summary: "Built an AI-powered resume analyzer that evaluates how well a resume matches a specific job description. The tool identifies missing keywords, calculates a match score, and suggests improved bullet points. Designed to help job seekers optimize their resumes and increase their chances of getting interviews.",
@@ -85,6 +94,28 @@ export function Projects({ range, exclude }: ProjectsProps) {
   },
   content: "I built MailFrog AI, an AI-powered cold email generation SaaS. Users can provide lead information, company details, and additional context to generate personalized outreach emails. The platform includes Supabase authentication, user profiles, reusable email templates, AI-powered generation, and usage management."
 },
+ {
+  slug: "CareerFinder",
+  metadata: {
+    title: "CareerFinder",
+    summary: "CareerFinder helps job seekers automatically discover company careers pages, hiring platforms, open positions, and recruitment emails from up to 10 URLs. Built with Next.js, TypeScript, and Cheerio using web scraping, HTML parsing, and sitemap analysis.",
+    images: ["/images/projects/project-01/image.png"],
+    team: [
+      { avatar: "/images/avatars/badr.png" },
+    ],
+    link: "https://carrerfinder.vercel.app/",
+    technologies: [
+      "nextjs",
+      "typescript",
+      "ai",
+      "web-scraping",
+      "tailwind",
+      "api-integration",
+    ],
+  },
+  content: "I built CareerFinder to simplify the process of finding job opportunities through direct company applications. Users can submit multiple company websites, and the application automatically scans their homepages, navigation links, common URL patterns, and XML sitemaps to discover careers pages. It also detects external applicant tracking systems such as Greenhouse, Lever, Workable, Ashby, BambooHR, and Recruitee. The application analyzes careers page content to identify potential open positions, extracts publicly available recruitment contact emails, and returns structured results with discovery sources and verification statuses. I also implemented URL validation, request timeouts, and DNS-based private IP protection to improve scanning security."
+},
+
   {
   slug: "MyMiLOME",
   metadata: {

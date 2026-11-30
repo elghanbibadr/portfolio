@@ -76,4 +76,20 @@ strapi: {
   logo: "/icons/strapi.svg",
   color: "#4945FF", // official purple
 },
+n8n: {
+  name: "n8n",
+  logo: "/icons/n8n.svg",
+  color: "#EA4B71",
+},
+gemini: {
+  name: "Google Gemini",
+  logo: "/icons/gemini-color.svg",
+  color: "#8E75B2",
+},
+"aws": {
+  name: "Aws Ec2",
+  logo: "/icons/ec2.svg",
+  color: "#FF9900",
+},
+
 };

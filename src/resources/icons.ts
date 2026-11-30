@@ -13,8 +13,7 @@ import {
   HiOutlineGlobeAsiaAustralia,
   HiOutlineRocketLaunch,
 } from "react-icons/hi2";
-import { SiOpenai,SiClaude, SiUpwork, } from "react-icons/si"; // OpenAI logo
-import { FaRobot } from "react-icons/fa";  // Robot icon
+import { SiOpenai,SiClaude, SiUpwork, SiPython, SiN8N, SiDocker, } from "react-icons/si"; // OpenAI logo
 import {
   PiHouseDuotone,
   PiUserCircleDuotone,
@@ -35,10 +34,38 @@ import {
   SiMysql,
   SiPhp,
   SiNodedotjs,
+  
   SiMongodb,
+  SiFastapi,
+  SiGooglegemini,
+  SiPostgresql,
+  SiLinux,
+  SiGit,
+  SiGithub,
+  SiVercel,
+ 
 } from "react-icons/si";
 
-import { FaDiscord, FaGithub, FaLinkedin, FaX, FaThreads, FaXTwitter, FaFacebook, FaPinterest, FaWhatsapp, FaReddit, FaTelegram } from "react-icons/fa6";
+import {
+  FaDiscord,
+  FaGithub,
+  FaLinkedin,
+  FaX,
+  FaThreads,
+  FaXTwitter,
+  FaFacebook,
+  FaPinterest,
+  FaWhatsapp,
+  FaReddit,
+  FaTelegram,
+  FaRobot,
+  FaBrain,
+  FaDatabase,
+  FaCodeBranch,
+  FaMagnifyingGlass,
+} from "react-icons/fa6";
+
+import { DiAws } from "react-icons/di";
 
 export const iconLibrary: Record<string, IconType> = {
   arrowUpRight: HiArrowUpRight,
@@ -46,6 +73,7 @@ export const iconLibrary: Record<string, IconType> = {
   email: HiEnvelope,
   globe: HiOutlineGlobeAsiaAustralia,
   person: PiUserCircleDuotone,
+  git:SiGit,
   grid: PiGridFourDuotone,
   mail: HiEnvelope, // Fixed: using HiEnvelope instead of undefined 'mail'
   book: PiBookBookmarkDuotone,
@@ -85,6 +113,14 @@ export const iconLibrary: Record<string, IconType> = {
   whatsapp: FaWhatsapp,
   reddit: FaReddit,
   telegram: FaTelegram,
+  python:SiPython,
+  docker:SiDocker,
+  aws:DiAws,
+  linux:SiLinux,
+  vercel:SiVercel,
+  n8n:SiN8N,
+  gemini:SiGooglegemini,
+  fastapi:SiFastapi
 };
 
 export type IconLibrary = typeof iconLibrary;

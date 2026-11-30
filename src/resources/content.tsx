@@ -5,8 +5,8 @@ const person: Person = {
   firstName: "Badr",
   lastName: "Ghanbi",
   name: `Badr Ghanbi`,
-  role: "Software Engineer",
-  avatar: "/images/avatar.jpg",
+  role: "Full-Stack Developer & AI Engineer",
+  avatar: "/images/badrimg.jpg",
   email: "bghanbi50@gmail.com",
   location: "Africa/Casablanca", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
   languages: ["English", "Arabic","French"], // optional: Leave the array empty if you don't want to display languages
@@ -43,13 +43,14 @@ const social: Social = [
 
 ];
 
+
 const home: Home = {
   path: "/",
   image: "/images/avatar.jpg",
   label: "Home",
   title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Turning ideas into seamless web experiences</>,
+  description: `Portfolio showcasing my work as a Full-Stack Developer and AI Engineer`,
+headline: <>Full-Stack Developer & AI Engineer</>,
   featured: {
     display: true,
     title: (
@@ -65,18 +66,16 @@ const home: Home = {
   },
   subline: (
     <>
-    I’m Badr, a SaaS builder focused on crafting intuitive, user-centered web applications.
+      I'm Badr, a software engineer  specializing in
+      full-stack development and AI-powered applications.
 
-      {/* <Logo
-        dark
-        icon="/trademarks/wordmark-dark.svg"
-        style={{ display: "inline-flex", top: "0.25em", marginLeft: "-0.25em" }}
-      /> */}
-    
-      <br />  I turn ideas into scalable products, building and launching my own tools in my spare time.
+      <br />
+      I build scalable web applications, AI agents, and automation
+      workflows, turning ideas into practical digital products.
     </>
   ),
 };
+
 
 const about: About = {
   path: "/about",
@@ -99,8 +98,7 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-  I love building scalable web applications and SaaS solutions. I specialize in modern technologies such as React, Next.js, and Tailwind CSS, and I’m passionate about transforming complex requirements into clean, user-focused digital experiences
-      </>
+I build full-stack web applications, SaaS products, and AI-powered solutions. Working with technologies like Next.js, React, TypeScript, Python, and FastAPI, I enjoy turning complex ideas into scalable applications, intelligent AI agents, and practical automation workflows.      </>
     ),
   },
   work: {
@@ -171,8 +169,8 @@ AI Estimator: Quickly calculate job estimates based on property dimensions, mate
     title: "Studies",
     institutions: [
       {
-        name: "ENSA",
-        description: <>Studied software engineering.</>,
+        name: "EMSI",
+        description: <>Studied software engineering and AI.</>,
       },
 
     ],
@@ -180,90 +178,77 @@ AI Estimator: Quickly calculate job estimates based on property dimensions, mate
   technical: {
     display: true, // set to false to hide this section
     title: "Technical skills",
- skills: [
+
+skills: [
   {
-    title: "Next.js",
+    title: "Frontend Development",
     description: (
-      <>Building next-gen web applications with Next.js and Supabase.</>
+      <>Building responsive, modern web interfaces and user experiences with React and Next.js.</>
     ),
     tags: [
-      {
-        name: "TypeScript",
-        icon: "typescript",
-      },
-      {
-        name: "Next.js",
-        icon: "nextjs",
-      },
-      {
-        name: "Supabase",
-        icon: "supabase",
-      },
-    ],
-
-  },
-  {
-    title: "React & Tailwind CSS",
-    description: (
-      <>Creating responsive, high-performance UI with React and Tailwind CSS.</>
-    ),
-    tags: [
-      {
-        name: "React",
-        icon: "react",
-      },
-      {
-        name: "Tailwind CSS",
-        icon: "tailwind",
-      },
-   
-    ],
-    images: [
-
+      { name: "React", icon: "react" },
+      { name: "Next.js", icon: "nextjs" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Tailwind CSS", icon: "tailwind" },
     ],
   },
   {
-  title: "Laravel & PHP",
-  description: (
-    <>Learning and building simple back-end applications using Laravel and PHP, working with databases, APIs, and server-side logic.</>
-  ),
-  tags: [
-    {
-      name: "Laravel",
-      icon: "laravel",
-    },
-    {
-      name: "PHP",
-      icon: "php",
-    },
-    {
-      name: "MySQL",
-      icon: "mysql",
-    },
-  ],
- 
-},
-{
-  title: "Databases (SQL & MongoDB)",
-  description: (
-    <>Learning to work with databases, including designing schemas, querying data, and integrating SQL and MongoDB into applications.</>
-  ),
-  tags: [
-    {
-      name: "SQL",
-      icon: "sql",
-    },
-    {
-      name: "MongoDB",
-      icon: "mongodb",
-    },
-  ],
-  images: [
- 
-  ],
-},
-
+    title: "Backend ",
+    description: (
+      <>Developing full-stack applications, backend services, REST APIs, and database integrations.</>
+    ),
+    tags: [
+      { name: "Python", icon: "python" },
+      { name: "FastAPI", icon: "fastapi" },
+      { name: "Node.js", icon: "nodejs" },
+      { name: "Supabase", icon: "supabase" },
+      { name: "PHP", icon: "php" },
+      { name: "Laravel", icon: "laravel" },
+    ],
+  },
+  {
+    title: "AI Engineering & Automation",
+    description: (
+      <>Building AI-powered applications, intelligent agents, RAG systems, and automated workflows.</>
+    ),
+    tags: [
+      { name: "Python", icon: "python" },
+      { name: "FastAPI", icon: "fastapi" },
+      { name: "n8n", icon: "n8n" },
+      { name: "AI Agents", icon: "ai" },
+      { name: "Google Gemini", icon: "gemini" },
+      { name: "RAG", icon: "rag" },
+      { name: "Vector Search", icon: "vector-search" },
+    ],
+  },
+  {
+    title: "Databases",
+    description: (
+      <>Designing and integrating relational, NoSQL, and vector databases for modern applications.</>
+    ),
+    tags: [
+      { name: "PostgreSQL", icon: "postgresql" },
+      { name: "MySQL", icon: "sql" },
+      { name: "MongoDB", icon: "mongodb" },
+      { name: "Supabase", icon: "supabase" },
+    ],
+  },
+  {
+    title: "DevOps & Cloud Infrastructure",
+    description: (
+      <>Containerizing applications and deploying services to cloud infrastructure using modern DevOps tools.</>
+    ),
+    tags: [
+      { name: "Docker", icon: "docker" },
+      { name: "AWS", icon: "aws" },
+      { name: "Linux", icon: "linux" },
+      { name: "Git", icon: "git" },
+      { name: "GitHub", icon: "github" },
+      { name: "Vercel", icon: "vercel" },
+    ],
+  },
 ],
+
 
   },
 };
