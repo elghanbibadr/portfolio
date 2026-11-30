@@ -1,70 +1,120 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+import { NextRequest, NextResponse } from "next/server";
+import { Resend } from "resend";
 
+const resend = new Resend(process.env.RESEND_API_KEY);
 
-console.log("api key",process.env.RESEND_API_KEY)
 export async function POST(req: NextRequest) {
   try {
-    const { name, email, message } = await req.json()
+    const { name, email, message, captchaToken } = await req.json();
 
-    if (!name || !email || !message) {
+    // 1. Validate required fields
+    if (!name || !email || !message || !captchaToken) {
       return NextResponse.json(
-        { message: 'All fields are required.' },
+        { message: "All fields are required." },
         { status: 400 }
-      )
+      );
     }
 
+    // 2. Verify Turnstile token with Cloudflare
+    const verification = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          secret: process.env.TURNSTILE_SECRET_KEY,
+          response: captchaToken,
+        }),
+      }
+    );
+
+    const verificationResult = await verification.json();
+
+    if (!verificationResult.success) {
+      return NextResponse.json(
+        { message: "Security verification failed. Please try again." },
+        { status: 403 }
+      );
+    }
+
+    // 3. Verify the hostname
+    const allowedHosts =
+      process.env.NODE_ENV === "development"
+        ? ["localhost"]
+        : ["badrghanbi.com", "www.badrghanbi.com"];
+
+    if (!allowedHosts.includes(verificationResult.hostname)) {
+      return NextResponse.json(
+        { message: "Invalid verification hostname." },
+        { status: 403 }
+      );
+    }
+
+    // 4. Validate email
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (
+      typeof email !== "string" ||
+      !emailPattern.test(email) ||
+      typeof name !== "string" ||
+      typeof message !== "string"
+    ) {
+      return NextResponse.json(
+        { message: "Please provide valid form information." },
+        { status: 400 }
+      );
+    }
+
+    // 5. Send email
     const { error } = await resend.emails.send({
-from: 'Contact <hello@badrghanbi.com>',   
-   to:   process.env.YOUR_EMAIL!,
-      replyTo: email,                                    // reply goes directly to the sender
+      from: "Contact <hello@badrghanbi.com>",
+      to: process.env.YOUR_EMAIL!,
+      replyTo: email,
       subject: `New message from ${name}`,
       html: `
-        <div style="font-family: sans-serif; max-width: 520px; margin: 0 auto; padding: 32px; border: 1px solid #eee; border-radius: 8px;">
-          <h2 style="margin: 0 0 24px; font-size: 20px; color: #111;">New portfolio message</h2>
-
-          <table style="width: 100%; border-collapse: collapse;">
-            <tr>
-              <td style="padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; color: #888; width: 80px;">From</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; color: #111;">${name}</td>
-            </tr>
-            <tr>
-              <td style="padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; color: #888;">Email</td>
-              <td style="padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; color: #111;">
-                <a href="mailto:${email}" style="color: #0070f3;">${email}</a>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding: 14px 0 0; font-size: 13px; color: #888; vertical-align: top;">Message</td>
-              <td style="padding: 14px 0 0; font-size: 14px; color: #111; line-height: 1.7;">
-                ${message.replace(/\n/g, '<br/>')}
-              </td>
-            </tr>
-          </table>
-
-          <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid #f0f0f0;">
-            <a href="mailto:${email}" style="display: inline-block; background: #111; color: #fff; font-size: 13px; padding: 10px 20px; border-radius: 6px; text-decoration: none;">
-              Reply to ${name}
-            </a>
-          </div>
+        <div style="font-family: sans-serif; max-width: 520px; margin: 0 auto; padding: 32px;">
+          <h2>New portfolio message</h2>
+          <p><strong>From:</strong> ${escapeHtml(name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Message:</strong></p>
+          <p>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>
         </div>
       `,
-    })
+    });
 
     if (error) {
-      console.error('Resend error:', error)
-      return NextResponse.json({ message: error.message }, { status: 500 })
+      console.error("Resend error:", error);
+
+      return NextResponse.json(
+        { message: "Failed to send email." },
+        { status: 500 }
+      );
     }
 
-    return NextResponse.json({ message: 'success' })
-
+    return NextResponse.json({ message: "success" });
   } catch (err) {
-    console.error('Send email error:', err)
+    console.error("Send email error:", err);
+
     return NextResponse.json(
-      { message: 'Failed to send message. Please try again.' },
+      { message: "Failed to send message. Please try again." },
       { status: 500 }
-    )
+    );
   }
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (char) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+
+    return entities[char];
+  });
 }

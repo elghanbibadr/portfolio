@@ -69,8 +69,8 @@ headline: <>Full-Stack Developer & AI Engineer</>,
       I'm Badr, a software engineer  specializing in
       full-stack development and AI-powered applications.
 
-      <br />
-      I build scalable web applications, AI agents, and automation
+      I build scalable web applications,      <br />
+ AI agents, and automation
       workflows, turning ideas into practical digital products.
     </>
   ),

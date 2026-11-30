@@ -1,6 +1,7 @@
 "use client";
 
 import { mailchimp, newsletter } from "@/resources";
+import { Turnstile } from "@marsidev/react-turnstile";
 import {
   Button,
   Heading,
@@ -34,6 +35,8 @@ export const Mailchimp: React.FC<React.ComponentProps<typeof Column>> = ({
   const [error, setError] = useState<string>("");
   const [touched, setTouched] = useState<boolean>(false);
   const [status, setStatus] = useState<string>(""); // Added state for form status
+  const [captchaToken, setCaptchaToken] = useState("");
+const [captchaKey, setCaptchaKey] = useState(0);
 
   const validateEmail = (email: string): boolean => {
     if (email === "") {
@@ -66,7 +69,18 @@ export const Mailchimp: React.FC<React.ComponentProps<typeof Column>> = ({
     e.preventDefault();
     setStatus("sending");
 
-    const form = { name, email, message };
+    if (!captchaToken) {
+  setStatus("error");
+  setError("Please complete the security check.");
+  return;
+}
+
+const form = {
+  name,
+  email,
+  message,
+  captchaToken,
+};
 
     console.log("form", form);
 
@@ -84,11 +98,13 @@ export const Mailchimp: React.FC<React.ComponentProps<typeof Column>> = ({
       console.log("res",response)
 
       if (response.ok) {
-        setStatus("success");
-        setName("");
-        setEmail("");
-        setMessage("");
-      } else {
+  setStatus("success");
+  setName("");
+  setEmail("");
+  setMessage("");
+  setCaptchaToken("");
+  setCaptchaKey((prev) => prev + 1);
+} else {
         const result = await response.json();
         setStatus("error");
         setError(result.message || "Something went wrong.");
@@ -196,13 +212,8 @@ export const Mailchimp: React.FC<React.ComponentProps<typeof Column>> = ({
             type="email"
             placeholder="Email"
             required
-            onChange={(e) => {
-              if (error) {
-                handleChange(e);
-              } else {
-                debouncedHandleChange(e);
-              }
-            }}
+        value={email}
+onChange={handleChange}
             onBlur={handleBlur}
             errorMessage={error}
           />
@@ -214,16 +225,26 @@ export const Mailchimp: React.FC<React.ComponentProps<typeof Column>> = ({
             value={message}
             onChange={(e) => setMessage(e.target.value)}
           />
+          <Turnstile
+  key={captchaKey}
+  siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+  onSuccess={(token) => {
+    setCaptchaToken(token);
+    setError("");
+  }}
+  onExpire={() => setCaptchaToken("")}
+  onError={() => setCaptchaToken("")}
+/>
           <div className="clear">
             <Row height="48" vertical="center">
-              <Button
-                type="submit"
-                size="m"
-                fillWidth
-                disabled={status === "sending"}
-              >
-                {status === "sending" ? "Sending..." : "Send Message"}
-              </Button>
+             <Button
+  type="submit"
+  size="m"
+  fillWidth
+  disabled={status === "sending" || !captchaToken}
+>
+  {status === "sending" ? "Sending..." : "Send Message"}
+</Button>
             </Row>
             {status === "success" && (
               <Text color="green">Message sent successfully!</Text>
